@@ -1,0 +1,13 @@
+
+SPEAKER_00: Hi my name is Preet.
+
+SPEAKER_01: Hi I am Palak.
+
+SPEAKER_00: So today we are going to look at whether this application thing will work and will work for a meeting despite background disturbances.
+
+SPEAKER_01: We want to know if the government can use it seamlessly and what kind of challenges will they be facing if they start using it?
+  What can be the security concerns and what are some of the pros and cons?
+
+SPEAKER_00: So my birthday is 26 January and Fallak's birthday is 19th December.
+  My phone number is 987-337-1859.
+  Fallak, what do you think is one key thing that defines India?

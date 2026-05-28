@@ -1,0 +1,29 @@
+
+: mastering mastering
+  mastering mastering
+  mastering mastering
+  !
+  mastering
+  Thank you.
+  Thank you.
+
+SPEAKER_01: mastering mastering
+
+: mastering
+  mastering
+  !
+
+SPEAKER_00: !
+  mastering
+  !
+  !
+  mastering
+
+: !
+  mastering
+  !
+  Thank you.
+  mastering mastering mastering
+  mastering mastering mastering
+  !
+  mastering mastering
