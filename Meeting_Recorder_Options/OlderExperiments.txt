@@ -1,0 +1,122 @@
+## MEA AI Second Brain — Session Summary
+
+### What We Built
+A fully offline meeting transcription and intelligence system running on a MacBook Pro (Apple Silicon). Pipeline: **Record → Transcribe → Diarize (who said what) → Generate Minutes → Knowledge Graph**. No data leaves the device at any point.
+
+---
+
+### Stack
+| Component | Tool | Notes |
+|-----------|------|-------|
+| Audio recording | ffmpeg (avfoundation) | MacBook built-in mic |
+| Transcription | MLX Whisper (Apple Neural Engine) | Replaced WhisperX CPU backend |
+| Speaker diarization | pyannote/speaker-diarization-3.1 | Requires HuggingFace token |
+| Minutes generation | Ollama + qwen3:4b | Local LLM, fully offline |
+| Knowledge graph | SQLite + Ollama entity extraction | Stores people, commitments, decisions, topics across all meetings |
+| UI | Gradio 6.x | Runs at localhost:7860 |
+
+---
+
+### Problems Faced & What We Tried
+
+**1. ffmpeg not found**
+- Cause: venv subprocess PATH doesn't inherit shell PATH
+- Fix: `shutil.which("ffmpeg")` fallback + symlinked ffmpeg into `.venv/bin/`
+
+**2. HuggingFace token not inherited**
+- Cause: `HF_TOKEN` is in `~/.zshrc` but background processes don't source it
+- Fix: Added `_load_hf_token()` in `mea_ui.py` that reads `~/.zshrc` directly as fallback
+
+**3. pyannote 403 GatedRepoError**
+- Cause: WhisperX 3.8 changed default diarization model to `community-1` which requires separate gate acceptance
+- Fix: Explicitly pass `model_name="pyannote/speaker-diarization-3.1"` to `DiarizationPipeline`; user had to accept 3 model licences on HuggingFace
+
+**4. Record button doing nothing / showing "False"**
+- Two causes: (a) Duration slider accidentally dragged to 2760s causing silent 46-min block, (b) Gradio 6 broke raw `True/False` passed to Button outputs — rendered as text
+- Fix: Replaced slider with `gr.Number`, rewrote all button updates to use `gr.update(interactive=True/False)`, rewrote generator functions with `yield` for live countdown
+
+**5. "Already recording" stuck state**
+- Cause: Previous ffmpeg process not terminated, `_rec_proc` global stuck
+- Fix: `pkill -f "ffmpeg.*avfoundation"` to clear; added proper lock/terminate logic
+
+**6. `condition_on_previous_text` TypeError**
+- Cause: Passed as argument to `FasterWhisperPipeline.transcribe()` — WhisperX 3.x doesn't accept it there
+- Fix: Must be passed via `asr_options={}` dict to `whisperx.load_model()` instead
+
+**7. Transcription hallucinations — repetition loops**
+- Symptom: `"I think that is why I think that is why I think that is why"` and `"Under the under. Under the under."` in transcript
+- Cause: Whisper hallucinates over silence/distant audio; `condition_on_previous_text=True` (default) causes looping
+- Fixes applied:
+  - `condition_on_previous_text=False`
+  - `compression_ratio_threshold=2.0` (drops repetitive output)
+  - `no_speech_threshold=0.80` (drops low-confidence segments)
+  - Post-processing filter: single-word dominance >40%, phrase repetition (2-4 word n-gram appearing 4+ times) → segment dropped
+
+**8. Cyrillic/foreign language hallucinations**
+- Symptom: `"собствен собствен собствен собствен..."` (Bulgarian Cyrillic) filling entire transcript
+- Cause: Laptop placed on a chair far from speakers; Whisper hallucinates in random language when audio is unclear; MLX Whisper wasn't respecting language lock strongly enough
+- Fixes applied:
+  - `initial_prompt="This is a meeting transcript in English."` anchors model language
+  - Post-processing filter: segments with >25% non-Latin characters dropped entirely
+  - Raised `no_speech_threshold` to 0.80
+
+**9. WhisperX running only on CPU (Apple Silicon underutilised)**
+- Cause: WhisperX uses CTranslate2 backend which has no MPS/Neural Engine support
+- Fix: Replaced transcription engine with **MLX Whisper** (`mlx-whisper 0.4.3`) which runs natively on Apple Neural Engine. WhisperX retained only for word alignment step (needed for diarization accuracy)
+- Default model: `mlx-community/whisper-large-v3-turbo` (~800MB, 4-5x faster than large-v3)
+
+**10. Ollama entity extraction timeout**
+- Cause: `num_ctx=8192` causing 300s+ extraction time on qwen3:4b
+- Fix: Reduced to `num_ctx=4096`, increased HTTP timeout to 300s. Extraction now runs in background thread so UI doesn't freeze
+
+**11. Duration required before recording**
+- User feedback: Didn't want to define meeting length upfront
+- Fix: Removed duration field entirely. Recording now runs until Stop is clicked. Timer shows elapsed time only.
+
+---
+
+### Knowledge Graph
+
+Built on SQLite (zero dependencies). Every transcript is automatically ingested after recording.
+
+**Schema:**
+- `meetings` table: id, title, date, created_at, transcript (full text), summary
+- `entities` table: type (PERSON / COMMITMENT / TOPIC / DECISION / FOLLOW_UP), value, speaker, context (deadline), meeting_id
+
+**How it works:**
+1. After transcription, `mea_knowledge.ingest_if_new()` runs in a background thread
+2. Sends transcript to Ollama/qwen3:4b with structured extraction prompt
+3. Returns JSON: date, summary, people, topics, decisions, commitments (with `by`, `what`, `deadline`), follow-ups
+4. All stored in SQLite with full transcript text preserved
+
+**Querying:** Natural language questions via the Knowledge Graph tab → Ollama searches across all meetings and cites which meeting each fact came from. E.g. *"What did the Singapore side commit to?"* searches across all ingested meetings.
+
+**Deduplication:** `ingest_if_new()` checks `WHERE transcript = ?` before inserting — same recording is never ingested twice.
+
+---
+
+### Current State
+- System works end-to-end: record → transcript → minutes → knowledge graph
+- Main remaining limitation: **microphone placement**. Laptop on a chair/floor gives weak audio signal that no model can fully recover. Placing mic on table near speakers dramatically improves quality.
+- MLX Whisper is active and using Apple Neural Engine
+- Filters catch most hallucinations but distant/noisy audio will still produce gaps
+
+---
+
+### File Structure
+```
+MEA-AI-Second-Brain-—-Offline-Meeting-Transcription-Demo/
+  START_HERE.md              ← DrP's entry point
+  Launch MEA Brain.command   ← Double-click to start (no Terminal)
+  FOR_PARTICIPANTS/          ← Handout for programme attendees
+  docs/                      ← Architecture + Raspberry Pi guide
+  mea_ui.py                  ← Gradio web UI
+  mea_diarize.py             ← Transcription + diarization engine
+  mea_knowledge.py           ← Knowledge graph (SQLite + Ollama)
+  mea_summarize.py           ← Minutes generator
+  audio_in/                  ← Raw recordings saved here
+  transcripts/               ← Transcripts (.txt + .md)
+  minutes/                   ← Generated minutes
+  knowledge_graph.db         ← All meetings, searchable
+  .venv/                     ← Python 3.12 environment
+```

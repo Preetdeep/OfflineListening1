@@ -1,0 +1,2 @@
+/Users/drpreetdeepsingh/Library/CloudStorage/GoogleDrive-preetdeepsingh111@gmail.com/My Drive/For Apple Docs/Courses/SSIFS/20260509 Agentic AI/Meeting Recorder Options/Offline_Meeting_Transcriber_Experiments/mlx-whisper-pyannote/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(

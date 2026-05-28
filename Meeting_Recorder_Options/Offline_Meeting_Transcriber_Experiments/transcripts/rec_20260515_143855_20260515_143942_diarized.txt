@@ -1,0 +1,10 @@
+
+SPEAKER_00:
+  I have written a city tax that we have to take.
+
+SPEAKER_01:
+  It's 10 euros. How much is it?
+  And it's reimbursement, right?
+  It's reimbursement.
+  It's reimbursement.
+  It's reimbursement.

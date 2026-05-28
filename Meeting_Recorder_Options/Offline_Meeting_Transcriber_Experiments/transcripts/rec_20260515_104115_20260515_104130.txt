@@ -1,0 +1,2 @@
+Error: Model not found. Please check the model or repo name and try again.
+Error: downloadError("The Internet connection appears to be offline.")

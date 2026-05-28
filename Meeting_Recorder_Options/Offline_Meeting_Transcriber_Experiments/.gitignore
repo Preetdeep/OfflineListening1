@@ -1,0 +1,8 @@
+.venv/
+WhisperKit/.build/
+__pycache__/
+*.wav
+*.mp3
+*.m4a
+WhisperKit/
+whisper-cpp/whisper.cpp/
