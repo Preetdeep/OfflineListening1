@@ -20,7 +20,7 @@ Based on the empirical testing across `mlx-whisper`, `whisperX`, `faster-whisper
 
 ### 4. Best Workflow for Future Customization
 **Winner:** The Custom Gradio App (from `OlderExperiments.txt`).
-**Why:** The `mea_ui.py` app you built wraps MLX Whisper, Pyannote, and Ollama into a seamless UI. It has a SQLite Knowledge Graph built-in, meaning it is future-proofed for querying past meetings.
+**Why:** The `brain_ui.py` app you built wraps MLX Whisper, Pyannote, and Ollama into a seamless UI. It has a SQLite Knowledge Graph built-in, meaning it is future-proofed for querying past meetings.
 
 ## Is there a completely "Solved Problem" for Mac?
 You mentioned exploring even more because you suspect this is a solved problem. You are correct—the landscape has shifted significantly in favor of Apple Silicon recently.

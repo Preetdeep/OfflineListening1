@@ -1,4 +1,4 @@
-# MEA AI Second Brain — README
+# AI Second Brain — README
 ### From: Claude · To: DrP · May 2026
 
 ---
@@ -23,13 +23,13 @@
 
 | Component | Status | Notes |
 |---|---|---|
-| `faster-whisper` transcription | ✅ Working | `mea_transcribe.py` — Python 3.14 global env |
-| `WhisperX` transcription | ✅ Working | `mea_diarize.py` — `.venv` (Python 3.12) |
+| `faster-whisper` transcription | ✅ Working | `brain_transcribe.py` — Python 3.14 global env |
+| `WhisperX` transcription | ✅ Working | `brain_diarize.py` — `.venv` (Python 3.12) |
 | Word-level alignment | ✅ Working | wav2vec2 model cached at `~/.cache/torch/` |
 | Speaker diarization | ⚠️ One step remaining | Accept one more HF model gate (below) |
-| Meeting minutes (Ollama) | ✅ Working | `mea_summarize.py` — qwen3:8b already installed |
-| Full pipeline | ✅ Working | `mea_pipeline.py` |
-| WhatsApp bridge | ✅ Working | `mea_whatsapp.py` |
+| Meeting minutes (Ollama) | ✅ Working | `brain_summarize.py` — qwen3:8b already installed |
+| Full pipeline | ✅ Working | `brain_pipeline.py` |
+| WhatsApp bridge | ✅ Working | `brain_whatsapp.py` |
 
 ---
 
@@ -37,23 +37,23 @@
 
 ### Full pipeline (audio → minutes):
 ```bash
-cd "MEA-AI-Second-Brain-—-Offline-Meeting-Transcription-Demo"
-python3 mea_pipeline.py audio_in/test_meeting.wav --sop
+cd "AI-Second-Brain-—-Offline-Meeting-Transcription-Demo"
+python3 brain_pipeline.py audio_in/test_meeting.wav --sop
 ```
 
 ### Record from mic → minutes:
 ```bash
-python3 mea_pipeline.py --mic 120   # records 2 minutes
+python3 brain_pipeline.py --mic 120   # records 2 minutes
 ```
 
 ### Just transcription (no minutes):
 ```bash
-python3 mea_transcribe.py meeting.wav
+python3 brain_transcribe.py meeting.wav
 ```
 
 ### Chat with a transcript:
 ```bash
-python3 mea_chat.py transcripts/my_meeting.txt
+python3 brain_chat.py transcripts/my_meeting.txt
 ```
 
 ---
@@ -76,10 +76,10 @@ Your HF token is in `~/.zshrc` as `HF_TOKEN`. It's loaded automatically in new t
 source .venv/bin/activate
 
 # With speaker labels (needs HF token):
-python3 mea_diarize.py audio_in/test_meeting.wav --speakers 2
+python3 brain_diarize.py audio_in/test_meeting.wav --speakers 2
 
 # Without speaker labels (no token needed, still word-level timestamps):
-python3 mea_diarize.py audio_in/test_meeting.wav --no-diarize
+python3 brain_diarize.py audio_in/test_meeting.wav --no-diarize
 ```
 
 ### Output format (diarized):
@@ -93,7 +93,7 @@ python3 mea_diarize.py audio_in/test_meeting.wav --no-diarize
 
 ### Then pipe into minutes:
 ```bash
-python3 mea_summarize.py transcripts/my_meeting_diarized.txt
+python3 brain_summarize.py transcripts/my_meeting_diarized.txt
 ```
 
 ---
@@ -101,15 +101,15 @@ python3 mea_summarize.py transcripts/my_meeting_diarized.txt
 ## File Map
 
 ```
-MEA-AI-Second-Brain.../
+AI-Second-Brain.../
 │
-├── mea_pipeline.py       ← START HERE. Full end-to-end (audio → minutes)
-├── mea_transcribe.py     ← Transcription only (faster-whisper, Python 3.14 OK)
-├── mea_diarize.py        ← NEW: Transcription + speaker labels (needs .venv)
-├── mea_summarize.py      ← Minutes/SOP generation (needs Ollama running)
-├── mea_chat.py           ← Q&A on a transcript
-├── mea_watch.py          ← Watch folder, auto-process new audio files
-├── mea_whatsapp.py       ← WhatsApp summary bridge
+├── brain_pipeline.py       ← START HERE. Full end-to-end (audio → minutes)
+├── brain_transcribe.py     ← Transcription only (faster-whisper, Python 3.14 OK)
+├── brain_diarize.py        ← NEW: Transcription + speaker labels (needs .venv)
+├── brain_summarize.py      ← Minutes/SOP generation (needs Ollama running)
+├── brain_chat.py           ← Q&A on a transcript
+├── brain_watch.py          ← Watch folder, auto-process new audio files
+├── brain_whatsapp.py       ← WhatsApp summary bridge
 │
 ├── audio_in/             ← Drop your .wav/.m4a/.mp3 files here
 ├── transcripts/          ← Output: timestamped .md and .txt files
@@ -133,8 +133,8 @@ MEA-AI-Second-Brain.../
 
 | Env | Python | Activate | Used by |
 |-----|--------|----------|---------|
-| **Global** (homebrew) | 3.14 | `python3` | `mea_pipeline.py`, `mea_transcribe.py`, `mea_summarize.py`, `mea_chat.py` |
-| **`.venv`** | 3.12 | `source .venv/bin/activate` | `mea_diarize.py` only |
+| **Global** (homebrew) | 3.14 | `python3` | `brain_pipeline.py`, `brain_transcribe.py`, `brain_summarize.py`, `brain_chat.py` |
+| **`.venv`** | 3.12 | `source .venv/bin/activate` | `brain_diarize.py` only |
 
 **Why two?** PyTorch (required by WhisperX) does not yet support Python 3.14. The `.venv` pins 3.12 for the diarization stack. Everything else works fine on 3.14.
 
@@ -148,7 +148,7 @@ MEA-AI-Second-Brain.../
 
 ## Ollama Models
 
-**Yes, Ollama is required for meeting minutes.** `mea_summarize.py` calls it via local HTTP API.
+**Yes, Ollama is required for meeting minutes.** `brain_summarize.py` calls it via local HTTP API.
 
 Already installed on your machine:
 ```
@@ -165,7 +165,7 @@ ollama serve   # start in background if not already running
 
 To use a smaller/faster model:
 ```bash
-python3 mea_pipeline.py meeting.wav --model qwen3:4b
+python3 brain_pipeline.py meeting.wav --model qwen3:4b
 ```
 
 ---
@@ -221,4 +221,4 @@ For Pi/embassy deployment: download models once via NIC VPN, then air-gap the de
 ---
 
 *README written by Claude · Session: May 12, 2026*
-*Working directory: `Claude Experiments/Cola/MEA Agentic/MEA-AI-Second-Brain.../`*
+*Working directory: `Claude Experiments/Cola/Agentic/AI-Second-Brain.../`*

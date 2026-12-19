@@ -15,7 +15,7 @@ Press releases, public research, open-source development notes — cloud is fine
 
 ## Tier 1: Free, Offline, Fully Capable
 
-### Option A — WhisperX (Recommended for MEA use)
+### Option A — WhisperX (Recommended for government use)
 **What it does:** Transcribes audio with speaker labels ("Speaker 1 said X, Speaker 2 said Y"), word-level timestamps, and feeds into automated minutes generation.
 
 **Cost:** Free
@@ -32,13 +32,13 @@ pip install torch torchaudio whisperx
 **Run:**
 ```bash
 # Just transcription (no speaker labels):
-python3 mea_diarize.py meeting.wav --no-diarize
+python3 brain_diarize.py meeting.wav --no-diarize
 
 # Full diarization — who said what:
-python3 mea_diarize.py meeting.wav --speakers 3
+python3 brain_diarize.py meeting.wav --speakers 3
 ```
 
-**Output:** Timestamped Markdown with speaker turns → feeds into `mea_summarize.py` for formal minutes.
+**Output:** Timestamped Markdown with speaker turns → feeds into `brain_summarize.py` for formal minutes.
 
 **HuggingFace one-time licence acceptance** (free account required):
 - huggingface.co/pyannote/speaker-diarization-3.1
@@ -124,8 +124,8 @@ Is the content confidential / sensitive?
 ├─ YES → Use offline tools only
 │         │
 │         ├─ Need speaker attribution ("who said what")?
-│         │   └─ YES → WhisperX (mea_diarize.py)
-│         │   └─ NO  → MacWhisper (drag-drop) or mea_transcribe.py
+│         │   └─ YES → WhisperX (brain_diarize.py)
+│         │   └─ NO  → MacWhisper (drag-drop) or brain_transcribe.py
 │         │
 │         └─ On a Raspberry Pi / air-gapped device?
 │             └─ YES → whisper.cpp
@@ -138,7 +138,7 @@ Is the content confidential / sensitive?
 
 ---
 
-## The Full MEA Pipeline (This Programme's Demo)
+## The Full Pipeline (This Programme's Demo)
 
 ```
 Record → Transcribe (WhisperX) → Diarize (pyannote) → Minutes (Ollama/qwen3)
@@ -170,7 +170,7 @@ Pull any model once: `ollama pull qwen3:4b`
 Open Terminal, paste this, press Enter:
 
 ```bash
-cd ~/Downloads/"Claude Experiments"/Cola/"MEA Agentic"/"MEA-AI-Second-Brain-—-Offline-Meeting-Transcription-Demo" && source .venv/bin/activate && python3 mea_ui.py
+cd ~/Downloads/"Claude Experiments"/Cola/"Agentic"/"AI-Second-Brain-—-Offline-Meeting-Transcription-Demo" && source .venv/bin/activate && python3 brain_ui.py
 ```
 
 Browser opens automatically at `http://localhost:7860`
@@ -194,7 +194,7 @@ Browser opens automatically at `http://localhost:7860`
 
 | Scenario | Tool | Data stays on-device? |
 |----------|------|-----------------------|
-| Recording a bilateral meeting | WhisperX + mea_pipeline.py | ✅ Yes |
+| Recording a bilateral meeting | WhisperX + brain_pipeline.py | ✅ Yes |
 | Quick personal voice note | iPhone dictation | ✅ Yes |
 | Transcribing a recorded interview | MacWhisper | ✅ Yes |
 | Air-gapped embassy device | whisper.cpp + Ollama | ✅ Yes |
@@ -203,5 +203,5 @@ Browser opens automatically at `http://localhost:7860`
 
 ---
 
-*Prepared for MEA AI Second Brain Programme · May 2026*
+*Prepared for AI Second Brain Programme · May 2026*
 *Technology: WhisperX, pyannote.audio, Ollama, faster-whisper — all open-source*

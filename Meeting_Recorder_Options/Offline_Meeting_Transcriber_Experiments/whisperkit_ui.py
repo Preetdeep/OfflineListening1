@@ -14,8 +14,8 @@ import time
 from pathlib import Path
 
 import gradio as gr
-import mea_knowledge
-import mea_summarize
+import brain_knowledge
+import brain_summarize
 
 WORKSPACE      = Path(__file__).parent
 TRANSCRIPT_DIR = WORKSPACE / "transcripts"
@@ -179,7 +179,7 @@ def start_recording(whisper_model, do_diarize, num_speakers):
         return
 
     threading.Thread(
-        target=mea_knowledge.ingest_if_new,
+        target=brain_knowledge.ingest_if_new,
         args=(txt_path, out_path.stem.replace("_", " "), "qwen3:4b"),
         daemon=True
     ).start()
@@ -222,7 +222,7 @@ def transcribe_upload(audio_file, whisper_model, do_diarize, num_speakers):
         return
 
     threading.Thread(
-        target=mea_knowledge.ingest_if_new,
+        target=brain_knowledge.ingest_if_new,
         args=(txt_path, Path(audio_file).stem.replace("_", " "), "qwen3:4b"),
         daemon=True
     ).start()
@@ -236,7 +236,7 @@ def generate_minutes(transcript_path: str, fmt: str, model: str):
     if not transcript_path or not Path(transcript_path).exists():
         yield "No transcript yet — record or upload first."
         return
-    if not mea_summarize.check_ollama(model):
+    if not brain_summarize.check_ollama(model):
         yield f"Ollama model '{model}' not found. Run: `ollama pull {model}`"
         return
 
@@ -246,8 +246,8 @@ def generate_minutes(transcript_path: str, fmt: str, model: str):
     if len(transcript) > 14000:
         transcript = transcript[:14000]
     try:
-        result = mea_summarize.generate_minutes(transcript, model, fmt_flag)
-        mea_summarize.save_minutes(result, Path(transcript_path).name, fmt_flag)
+        result = brain_summarize.generate_minutes(transcript, model, fmt_flag)
+        brain_summarize.save_minutes(result, Path(transcript_path).name, fmt_flag)
         yield result
     except Exception as e:
         yield f"Error: {e}"
@@ -261,7 +261,7 @@ def kg_ingest(transcript_path: str, title: str, model: str):
         return
     yield f"Extracting entities with {model}…"
     try:
-        yield mea_knowledge.ingest_if_new(transcript_path, title or "Untitled Meeting", model)
+        yield brain_knowledge.ingest_if_new(transcript_path, title or "Untitled Meeting", model)
     except Exception as e:
         yield f"Error: {e}"
 
@@ -275,7 +275,7 @@ def kg_query(question: str, model: str):
         import contextlib, io
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
-            mea_knowledge.query(question, model)
+            brain_knowledge.query(question, model)
         yield buf.getvalue().strip() or "No answer returned."
     except Exception as e:
         yield f"Error: {e}"
@@ -286,7 +286,7 @@ def kg_list():
         import contextlib, io
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
-            mea_knowledge.list_meetings()
+            brain_knowledge.list_meetings()
         return buf.getvalue().strip() or "No meetings yet."
     except Exception as e:
         return f"Error: {e}"

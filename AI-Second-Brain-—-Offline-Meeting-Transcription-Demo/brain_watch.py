@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
-mea_watch.py — Drop-zone Watcher
+brain_watch.py — Drop-zone Watcher
 Monitors a folder for new audio files. When one appears, runs the full
 pipeline automatically and sends results to WhatsApp via Cola.
 
 Usage:
-    python3 mea_watch.py                          # watch default folder
-    python3 mea_watch.py --folder ~/Desktop/mea_meetings
-    python3 mea_watch.py --once                   # process existing files, then exit
+    python3 brain_watch.py                          # watch default folder
+    python3 brain_watch.py --folder ~/Desktop/brain_meetings
+    python3 brain_watch.py --once                   # process existing files, then exit
 
-The watcher folder is ~/Desktop/mea_inbox/ by default.
+The watcher folder is ~/Desktop/brain_inbox/ by default.
 Drop any audio file (m4a, mp3, wav, etc.) in there — it gets processed.
 """
 
@@ -22,8 +22,8 @@ from pathlib import Path
 from datetime import datetime
 
 WORKSPACE = Path(__file__).parent
-DEFAULT_WATCH = Path.home() / "Desktop" / "mea_inbox"
-PIPELINE_SCRIPT = WORKSPACE / "mea_pipeline.py"
+DEFAULT_WATCH = Path.home() / "Desktop" / "brain_inbox"
+PIPELINE_SCRIPT = WORKSPACE / "brain_pipeline.py"
 PROCESSED_DIR = None
 
 # File extensions we accept

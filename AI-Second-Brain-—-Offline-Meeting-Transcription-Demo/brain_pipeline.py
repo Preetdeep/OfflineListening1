@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-mea_pipeline.py — Full Offline Meeting Pipeline
+brain_pipeline.py — Full Offline Meeting Pipeline
 Record → Transcribe → Summarize → Save
 
 Usage:
-    python3 mea_pipeline.py meeting.wav                    # transcribe + minutes
-    python3 mea_pipeline.py meeting.wav --sop              # transcribe + internal SOP
-    python3 mea_pipeline.py --mic 120                      # record 2min, full pipeline
-    python3 mea_pipeline.py meeting.wav --transcribe-only  # skip summarization
-    python3 mea_pipeline.py meeting.wav --model qwen3:4b   # use smaller LLM
+    python3 brain_pipeline.py meeting.wav                    # transcribe + minutes
+    python3 brain_pipeline.py meeting.wav --sop              # transcribe + internal SOP
+    python3 brain_pipeline.py --mic 120                      # record 2min, full pipeline
+    python3 brain_pipeline.py meeting.wav --transcribe-only  # skip summarization
+    python3 brain_pipeline.py meeting.wav --model qwen3:4b   # use smaller LLM
 """
 
 import argparse
@@ -69,7 +69,7 @@ def main():
         transcript_path = args.summarize_only
         print(f"  Using existing transcript: {transcript_path}")
     else:
-        cmd = [str(SCRIPT_DIR / "mea_transcribe.py")]
+        cmd = [str(SCRIPT_DIR / "brain_transcribe.py")]
         if args.mic:
             cmd += ["--mic", str(args.mic)]
         elif args.audio:
@@ -91,7 +91,7 @@ def main():
     # ── Step 2: Summarize ───────────────────────────────
     fmt = "sop" if args.sop else "minutes"
     cmd = [
-        str(SCRIPT_DIR / "mea_summarize.py"),
+        str(SCRIPT_DIR / "brain_summarize.py"),
         transcript_path,
         "--model", args.model,
         "--format", fmt

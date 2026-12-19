@@ -1,4 +1,4 @@
-# MEA AI Second Brain — Raspberry Pi 5 Deployment Guide
+# AI Second Brain — Raspberry Pi 5 Deployment Guide
 
 ## Can we actually do this on a Raspberry Pi?
 
@@ -64,7 +64,7 @@ ollama pull qwen3:4b
 ollama pull llama3.2:1b
 
 # 7. Copy our Python scripts
-scp -r mea_*.py pi@raspberrypi.local:~/mea_second_brain/
+scp -r brain_*.py pi@raspberrypi.local:~/brain_second_brain/
 
 # 8. Install Python deps (no faster-whisper on Pi — we use whisper.cpp)
 pip3 install requests

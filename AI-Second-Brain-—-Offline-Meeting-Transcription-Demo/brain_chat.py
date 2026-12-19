@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-mea_chat.py — Chat With Your Transcript
+brain_chat.py — Chat With Your Transcript
 Loads a transcript into Ollama's context and lets you ask questions.
 Fully offline — the transcript never leaves your machine.
 
 Usage:
-    python3 mea_chat.py transcripts/test_meeting.txt
-    python3 mea_chat.py transcripts/test_meeting.txt --model deepseek-r1:7b
-    python3 mea_chat.py transcripts/test_meeting.txt --question "What deadlines were committed?"
+    python3 brain_chat.py transcripts/test_meeting.txt
+    python3 brain_chat.py transcripts/test_meeting.txt --model deepseek-r1:7b
+    python3 brain_chat.py transcripts/test_meeting.txt --question "What deadlines were committed?"
 
 Interactive mode: just run with a transcript, type questions.
 One-shot mode: pass --question to get a single answer and exit.
@@ -22,7 +22,7 @@ from pathlib import Path
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
 DEFAULT_MODEL = "qwen3:8b"
-SYSTEM_CHAT = """You are an AI assistant helping a senior MEA officer review meeting transcripts.
+SYSTEM_CHAT = """You are an AI assistant helping a senior officer review meeting transcripts.
 You have access to the full transcript below. Answer questions based ONLY on what's in the transcript.
 If something is not in the transcript, say "Not mentioned in the transcript."
 Be precise — quote relevant parts when useful. Keep answers crisp."""

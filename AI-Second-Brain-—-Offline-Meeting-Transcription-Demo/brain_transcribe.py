@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-mea_transcribe.py — Offline Audio Transcription
+brain_transcribe.py — Offline Audio Transcription
 Uses faster-whisper (CTranslate2 backend) for fully offline, high-speed transcription.
 All processing happens locally. No network calls after model download.
 
 Usage:
-    python3 mea_transcribe.py meeting.wav            # transcribe a file
-    python3 mea_transcribe.py meeting.wav --model small  # use larger model
-    python3 mea_transcribe.py --mic 30               # record 30s from mic
+    python3 brain_transcribe.py meeting.wav            # transcribe a file
+    python3 brain_transcribe.py meeting.wav --model small  # use larger model
+    python3 brain_transcribe.py --mic 30               # record 30s from mic
 
 Models (auto-downloaded on first use):
     tiny.en   (~75MB) — fastest, good for clear English

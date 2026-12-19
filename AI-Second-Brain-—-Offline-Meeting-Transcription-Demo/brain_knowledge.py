@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-mea_knowledge.py — Offline Meeting Knowledge Graph
+brain_knowledge.py — Offline Meeting Knowledge Graph
 Stores people, commitments, topics, and decisions from every meeting.
 Uses SQLite (zero dependencies, built into Python) + Ollama for extraction.
 
@@ -9,10 +9,10 @@ Based on the architecture described in:
   - Karpathy's personal knowledge management approach (entity-centric graph)
 
 Usage:
-    python3 mea_knowledge.py ingest transcript.txt --title "Singapore bilateral"
-    python3 mea_knowledge.py query "What did Singapore commit to?"
-    python3 mea_knowledge.py list
-    python3 mea_knowledge.py show meeting_id
+    python3 brain_knowledge.py ingest transcript.txt --title "Singapore bilateral"
+    python3 brain_knowledge.py query "What did Singapore commit to?"
+    python3 brain_knowledge.py list
+    python3 brain_knowledge.py show meeting_id
 """
 
 import argparse
@@ -250,7 +250,7 @@ def query(question: str, model: str):
     ).fetchall()
 
     if not meetings:
-        print("  No meetings in knowledge graph yet. Run: python3 mea_knowledge.py ingest ...")
+        print("  No meetings in knowledge graph yet. Run: python3 brain_knowledge.py ingest ...")
         return
 
     context_parts = []
@@ -355,7 +355,7 @@ def show_meeting(meeting_id: int):
 # ── CLI ───────────────────────────────────────────────────────────────────────
 
 def main():
-    parser = argparse.ArgumentParser(description="MEA Meeting Knowledge Graph")
+    parser = argparse.ArgumentParser(description="Meeting Knowledge Graph")
     sub = parser.add_subparsers(dest="cmd")
 
     p_ingest = sub.add_parser("ingest", help="Ingest a transcript")

@@ -1,4 +1,4 @@
-# MEA AI Second Brain — Python dependencies
+# AI Second Brain — Python dependencies
 # Install into the .venv (Python 3.12):
 #   python3.12 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
 
@@ -6,11 +6,11 @@
 torch
 torchaudio
 whisperx              # faster-whisper + pyannote.audio + word alignment
-faster-whisper        # also used standalone in mea_transcribe.py
+faster-whisper        # also used standalone in brain_transcribe.py
 
 # LLM (via Ollama — runs as a separate service, no pip install needed)
 # ollama.com/download — then: ollama pull qwen3:8b
 
 # Utilities
-requests              # for Ollama HTTP API in mea_summarize.py
+requests              # for Ollama HTTP API in brain_summarize.py
 sounddevice           # optional: alternative mic recording

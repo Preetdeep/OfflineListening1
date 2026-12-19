@@ -1,4 +1,4 @@
-## MEA AI Second Brain — Session Summary
+## AI Second Brain — Session Summary
 
 ### What We Built
 A fully offline meeting transcription and intelligence system running on a MacBook Pro (Apple Silicon). Pipeline: **Record → Transcribe → Diarize (who said what) → Generate Minutes → Knowledge Graph**. No data leaves the device at any point.
@@ -25,7 +25,7 @@ A fully offline meeting transcription and intelligence system running on a MacBo
 
 **2. HuggingFace token not inherited**
 - Cause: `HF_TOKEN` is in `~/.zshrc` but background processes don't source it
-- Fix: Added `_load_hf_token()` in `mea_ui.py` that reads `~/.zshrc` directly as fallback
+- Fix: Added `_load_hf_token()` in `brain_ui.py` that reads `~/.zshrc` directly as fallback
 
 **3. pyannote 403 GatedRepoError**
 - Cause: WhisperX 3.8 changed default diarization model to `community-1` which requires separate gate acceptance
@@ -84,7 +84,7 @@ Built on SQLite (zero dependencies). Every transcript is automatically ingested 
 - `entities` table: type (PERSON / COMMITMENT / TOPIC / DECISION / FOLLOW_UP), value, speaker, context (deadline), meeting_id
 
 **How it works:**
-1. After transcription, `mea_knowledge.ingest_if_new()` runs in a background thread
+1. After transcription, `brain_knowledge.ingest_if_new()` runs in a background thread
 2. Sends transcript to Ollama/qwen3:4b with structured extraction prompt
 3. Returns JSON: date, summary, people, topics, decisions, commitments (with `by`, `what`, `deadline`), follow-ups
 4. All stored in SQLite with full transcript text preserved
@@ -105,15 +105,15 @@ Built on SQLite (zero dependencies). Every transcript is automatically ingested 
 
 ### File Structure
 ```
-MEA-AI-Second-Brain-—-Offline-Meeting-Transcription-Demo/
+AI-Second-Brain-—-Offline-Meeting-Transcription-Demo/
   START_HERE.md              ← DrP's entry point
-  Launch MEA Brain.command   ← Double-click to start (no Terminal)
+  Launch AI Brain.command   ← Double-click to start (no Terminal)
   FOR_PARTICIPANTS/          ← Handout for programme attendees
   docs/                      ← Architecture + Raspberry Pi guide
-  mea_ui.py                  ← Gradio web UI
-  mea_diarize.py             ← Transcription + diarization engine
-  mea_knowledge.py           ← Knowledge graph (SQLite + Ollama)
-  mea_summarize.py           ← Minutes generator
+  brain_ui.py                  ← Gradio web UI
+  brain_diarize.py             ← Transcription + diarization engine
+  brain_knowledge.py           ← Knowledge graph (SQLite + Ollama)
+  brain_summarize.py           ← Minutes generator
   audio_in/                  ← Raw recordings saved here
   transcripts/               ← Transcripts (.txt + .md)
   minutes/                   ← Generated minutes

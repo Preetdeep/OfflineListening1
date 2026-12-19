@@ -10,7 +10,7 @@ This is your daily operational guide for using the **MLX Whisper + Pyannote** of
 ### Daily Workflow
 
 1. **Launch the Interface**
-   Open your terminal, navigate to your workspace, and run the Python UI script (e.g., `python mea_ui.py` or whatever your main interface file is named). 
+   Open your terminal, navigate to your workspace, and run the Python UI script (e.g., `python brain_ui.py` or whatever your main interface file is named). 
 
 2. **Start the Meeting**
    - Click the **Record** button in the UI. 

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-mea_summarize.py — Meeting Minutes Generator
+brain_summarize.py — Meeting Minutes Generator
 Takes a transcript and produces structured diplomatic meeting minutes
 using local Ollama (fully offline).
 
 Usage:
-    python3 mea_summarize.py transcript.txt
-    python3 mea_summarize.py transcript.txt --model qwen3:8b
-    python3 mea_summarize.py transcript.txt --format sop    # for internal SOP/action-items
+    python3 brain_summarize.py transcript.txt
+    python3 brain_summarize.py transcript.txt --model qwen3:8b
+    python3 brain_summarize.py transcript.txt --format sop    # for internal SOP/action-items
 """
 
 import argparse
@@ -56,7 +56,7 @@ def check_ollama(model: str) -> bool:
 
 
 # ── prompts ──────────────────────────────────────────────
-SYSTEM_PROMPT = """You are a diplomatic note-taker for the Ministry of External Affairs, Government of India.
+SYSTEM_PROMPT = """You are a diplomatic note-taker for a Government of India ministry.
 You produce precise, structured meeting minutes from transcripts.
 Follow these rules:
 1. Use formal diplomatic tone — neutral, precise, actionable.
@@ -105,7 +105,7 @@ Format exactly as follows:
 TRANSCRIPT:
 {transcript}"""
 
-SOP_PROMPT = """You are an AI assistant for a senior MEA officer. Extract a crisp internal SOP/action memo from the following meeting transcript.
+SOP_PROMPT = """You are an AI assistant for a senior officer. Extract a crisp internal SOP/action memo from the following meeting transcript.
 
 Focus only on:
 1. What needs to happen next (action items, deadlines)
