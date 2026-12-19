@@ -1,8 +1,8 @@
 # Audio files (too large for GitHub)
-MEA-AI-Second-Brain-—-Offline-Meeting-Transcription-Demo/audio_in/
+AI-Second-Brain-—-Offline-Meeting-Transcription-Demo/audio_in/
 
 # Generated database (regenerated at runtime)
-MEA-AI-Second-Brain-—-Offline-Meeting-Transcription-Demo/knowledge_graph.db
+AI-Second-Brain-—-Offline-Meeting-Transcription-Demo/knowledge_graph.db
 
 # Python virtualenv
 **/.venv/

@@ -1,5 +1,5 @@
-AI AGENTIC TOOLS DIRECTORY & STRATEGIC GUIDE FOR MEA
-Date: 2026-05-26 | Status: Actionable Guide for SSIFS / MEA Brain Project
+AI AGENTIC TOOLS DIRECTORY & STRATEGIC GUIDE FOR GOVERNMENT
+Date: 2026-05-26 | Status: Actionable Guide for SSIFS Brain Project
 ==========================================================================
 
 1. THE DICTATION & TRANSCRIPTION LANDSCAPE (CLOUD VS. LOCAL)
@@ -18,7 +18,7 @@ Built-in & Cloud-Based Tools (For Public/Unclassified Work Only)
   - Security Warning: STRICTLY CLOUD. Under no circumstances should these be used for confidential bilateral, policy, or diplomatic discussions.
 
 Local Offline Transcription Models (For Confidential Work)
-Because diplomatic work requires absolute confidentiality, offline local models are the standard for MEA. They require no internet connection after installation.
+Because diplomatic work requires absolute confidentiality, offline local models are the standard for government work. They require no internet connection after installation.
 
 * MacWhisper
   - What it does: A sleek macOS desktop app. Drag-and-drop any audio file, and it transcribes it locally using OpenAI's Whisper model.
@@ -41,7 +41,7 @@ Because diplomatic work requires absolute confidentiality, offline local models 
   - Where to download: github.com/ggerganov/whisper.cpp
 
 [IMPORTANT SECURITY & LANGUAGE REMINDER]
-While these local models (especially Whisper) support multilingual transcription including Hindi, they are inherently trained on English datasets. Multilingual audio runs through an internal translation step. For MEA:
+While these local models (especially Whisper) support multilingual transcription including Hindi, they are inherently trained on English datasets. Multilingual audio runs through an internal translation step. For this work:
 1. In mixed Hindi-English meetings, Whisper's output is highly readable, but generating subsequent minutes in English yields the most structured and reliable diplomatic summaries.
 2. Ensure you lock the model language (e.g. using the initial prompt "This is a transcript in English." or the "--language hi" flag) to prevent the model from hallucinating in random foreign alphabets during periods of low-quality audio or long silences.
 
@@ -77,13 +77,13 @@ Setup 3: Apple Health Connected to Perplexity / Secure LLMs
 3. SECOND BRAIN (OFFLINE MEETING TRANSCRIPTIONS & KNOWLEDGE GRAPHS)
 -------------------------------------------------------------------
 
-The MEA Second Brain is already built in your project directory (MEA-AI-Second-Brain-—-Offline-Meeting-Transcription-Demo). It is designed to ensure no data leaves your local device.
+The AI Second Brain is already built in your project directory (AI-Second-Brain-—-Offline-Meeting-Transcription-Demo). It is designed to ensure no data leaves your local device.
 
 Installed Tools & Components:
 * Meetily (meetily.app) (Installed on your system)
   - What it does: Local calendar, meeting scheduler, and notes manager that helps capture structures prior to and during meetings.
 
-* The Offline Pipeline (mea_pipeline.py)
+* The Offline Pipeline (brain_pipeline.py)
   - Step 1: Record/upload audio.
   - Step 2: Transcribe via MLX Whisper (highly optimized for Apple Silicon Neural Engine to run 4x faster).
   - Step 3: Diarize via pyannote.audio (speaker identification: Speaker 0, Speaker 1, etc.).
@@ -173,7 +173,7 @@ To extract value from a raw, local text document, use these structured prompts:
   "Analyze the following raw meeting transcript. Extract all action items, commitments, and deadlines. Format the output STRICTLY as a valid JSON array with the keys: 'speaker', 'action_item', 'deadline', and 'context'."
 
 * Prompt 2: Diplomatic Telegram/Cable Draft
-  "Based on the transcript below, draft a formal diplomatic telegram (cable) from the Embassy of India in France to MEA Headquarters in New Delhi. Use professional, objective, and dense diplomatic language. Organize by: 1. Strategic Summary, 2. Key Discussion Points, 3. Proposed Next Steps."
+  "Based on the transcript below, draft a formal diplomatic telegram (cable) from the Embassy of India in France to Headquarters in New Delhi. Use professional, objective, and dense diplomatic language. Organize by: 1. Strategic Summary, 2. Key Discussion Points, 3. Proposed Next Steps."
 
 
 8. MASTER DIRECTORY OF TOOLS
@@ -207,7 +207,7 @@ To extract value from a raw, local text document, use these structured prompts:
   - Core Function: Multi-speaker diarization and word alignment.
   - Security Tier: 100% Offline
   - Download Link: GitHub (Python command-line package)
-  - Example Prompt: python3 mea_diarize.py meeting.wav --speakers 3
+  - Example Prompt: python3 brain_diarize.py meeting.wav --speakers 3
 
 * Perplexity
   - Core Function: Deep research, web searches, and file analysis.
@@ -234,4 +234,4 @@ To extract value from a raw, local text document, use these structured prompts:
   - Example Prompt: Query database for regional security alerts in West Europe
 
 ==========================================================================
-Document prepared by Antigravity AI for the MEA Agentic AI Second Brain Programme.
+Document prepared by Antigravity AI for the Agentic AI Second Brain Programme.

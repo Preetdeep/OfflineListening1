@@ -1,5 +1,5 @@
 #!/bin/bash
-# Double-click this file to launch MEA AI Second Brain
+# Double-click this file to launch AI Second Brain
 # If macOS blocks it: right-click → Open → Open anyway (one-time only)
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -19,8 +19,8 @@ fi
 # Activate venv and launch UI
 source .venv/bin/activate
 echo ""
-echo "  MEA AI Second Brain"
+echo "  AI Second Brain"
 echo "  Opening at http://localhost:7860"
 echo "  Press Ctrl+C to stop."
 echo ""
-python3 mea_ui.py
+python3 brain_ui.py

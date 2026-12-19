@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-mea_whatsapp.py — Real WhatsApp Bridge (AppleScript + Desktop App)
+brain_whatsapp.py — Real WhatsApp Bridge (AppleScript + Desktop App)
 Sends meeting minutes directly via WhatsApp Desktop on macOS.
 
 Usage:
-    python3 mea_whatsapp.py                          # send latest minutes to active chat
-    python3 mea_whatsapp.py --file minutes/foo.md     # send specific minutes
-    python3 mea_whatsapp.py --chat "Bibi"             # send to specific contact
-    python3 mea_whatsapp.py --watch                   # auto-send new minutes
+    python3 brain_whatsapp.py                          # send latest minutes to active chat
+    python3 brain_whatsapp.py --file minutes/foo.md     # send specific minutes
+    python3 brain_whatsapp.py --chat "Bibi"             # send to specific contact
+    python3 brain_whatsapp.py --watch                   # auto-send new minutes
 
 How it works:
     1. Reads the latest meeting minutes
@@ -121,7 +121,7 @@ def format_for_whatsapp(minutes_text: str, filename: str) -> str:
             msg.append(f"  • {f}")
 
     msg.append("")
-    msg.append("_Generated offline · MEA AI Second Brain_")
+    msg.append("_Generated offline · AI Second Brain_")
     return "\n".join(msg)
 
 
@@ -266,7 +266,7 @@ def watch_folder(chat_name: str = ""):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="WhatsApp Desktop bridge for MEA")
+    parser = argparse.ArgumentParser(description="WhatsApp Desktop bridge")
     parser.add_argument("--file", help="Specific minutes file to send")
     parser.add_argument("--chat", help="WhatsApp contact name to send to")
     parser.add_argument("--watch", action="store_true", help="Watch for new minutes")

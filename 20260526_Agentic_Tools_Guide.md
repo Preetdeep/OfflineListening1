@@ -1,5 +1,5 @@
-# AI Agentic Tools Directory & Strategic Guide for MEA
-### Date: 2026-05-26 | Status: Actionable Guide for SSIFS / MEA Brain Project
+# AI Agentic Tools Directory & Strategic Guide for Government
+### Date: 2026-05-26 | Status: Actionable Guide for SSIFS Brain Project
 
 ---
 
@@ -17,7 +17,7 @@
   * **Security Warning:** **Strictly Cloud.** Under no circumstances should these be used for confidential bilateral, policy, or diplomatic discussions. 
 
 ### Local Offline Transcription Models (Confidential Work)
-Because diplomatic work requires complete confidentiality, offline local models are the standard for MEA. They require no internet connection after installation.
+Because diplomatic work requires complete confidentiality, offline local models are the standard for government work. They require no internet connection after installation.
 
 * **MacWhisper**
   * **What it does:** A sleek macOS desktop app. Drag-and-drop any audio file, and it transcribes it locally using OpenAI's Whisper model.
@@ -38,7 +38,7 @@ Because diplomatic work requires complete confidentiality, offline local models 
 
 > [!IMPORTANT]
 > **The Language Caveat:**
-> While these models (especially Whisper) support multilingual transcription including Hindi, they are **inherently trained on English datasets**. Multilingual audio runs through a translation step. For MEA:
+> While these models (especially Whisper) support multilingual transcription including Hindi, they are **inherently trained on English datasets**. Multilingual audio runs through a translation step. For this work:
 > 1. In mixed Hindi-English meetings, Whisper's output is highly readable, but generating subsequent minutes in English yields the most structured and reliable diplomatic summaries.
 > 2. Ensure you lock the model language (e.g. using the initial prompt `"This is a meeting transcript in English."` or the `--language hi` flag) to prevent the model from hallucinating in random foreign alphabets during periods of low-quality audio or long silences.
 
@@ -82,12 +82,12 @@ Personal health management for diplomats (who travel frequently and experience h
 
 ## 3. Second Brain (Offline Meeting Transcriptions & Knowledge Graphs)
 
-The MEA Second Brain is already built in your project directory (`MEA-AI-Second-Brain-—-Offline-Meeting-Transcription-Demo`). It is designed to ensure **no data leaves your local device**.
+The AI Second Brain is already built in your project directory (`AI-Second-Brain-—-Offline-Meeting-Transcription-Demo`). It is designed to ensure **no data leaves your local device**.
 
 ### Installed Tools & Components
 * **Meetily (meetily.app)** *(Installed on your system)*
   * **What it does:** Local calendar, meeting scheduler, and notes manager that helps capture structures prior to and during meetings.
-* **The Offline Pipeline (`mea_pipeline.py`)**
+* **The Offline Pipeline (`brain_pipeline.py`)**
   * **Step 1:** Record/upload audio.
   * **Step 2:** Transcribe via **MLX Whisper** (highly optimized for Apple Silicon Neural Engine to run 4x faster).
   * **Step 3:** Diarize via **pyannote.audio** (speaker diarization: Speaker 0, Speaker 1, etc.).
@@ -204,7 +204,7 @@ To extract value from a raw, local text document, use these structured prompts:
 > "Analyze the following raw meeting transcript. Extract all action items, commitments, and deadlines. Format the output STRICTLY as a valid JSON array with the keys: 'speaker', 'action_item', 'deadline', and 'context'."
 
 #### Prompt 2: Diplomatic Telegram/Cable Draft
-> "Based on the transcript below, draft a formal diplomatic telegram (cable) from the Embassy of India in France to MEA Headquarters in New Delhi. Use professional, objective, and dense diplomatic language. Organize by: 1. Strategic Summary, 2. Key Discussion Points, 3. Proposed Next Steps."
+> "Based on the transcript below, draft a formal diplomatic telegram (cable) from the Embassy of India in France to Headquarters in New Delhi. Use professional, objective, and dense diplomatic language. Organize by: 1. Strategic Summary, 2. Key Discussion Points, 3. Proposed Next Steps."
 
 ---
 
@@ -216,7 +216,7 @@ To extract value from a raw, local text document, use these structured prompts:
 | **MacWhisper** | Drag-and-drop local audio transcription. | 🟢 **100% Offline** | [goodsnooze.gumroad.com/l/macwhisper](https://goodsnooze.gumroad.com/l/macwhisper) | *Drag audio in, select "Export to Markdown"* |
 | **TranscribeX** | macOS-native offline dictation & transcription. | 🟢 **100% Offline** | Mac App Store / Applications folder | *Used for local dictation sweeps* |
 | **Meetily** | Calendar, scheduling, and structured notes manager. | 🟢 **100% Offline** | Applications folder | *Syncs offline calendars with local agent vaults* |
-| **WhisperX** | Multi-speaker diarization and word alignment. | 🟢 **100% Offline** | GitHub (Python command-line package) | `python3 mea_diarize.py meeting.wav --speakers 3` |
+| **WhisperX** | Multi-speaker diarization and word alignment. | 🟢 **100% Offline** | GitHub (Python command-line package) | `python3 brain_diarize.py meeting.wav --speakers 3` |
 | **Perplexity** | Deep research, web searches, and file analysis. | 🟡 **Cloud (Public)** | [perplexity.ai](https://perplexity.ai) | "Summarize the French Senate's latest stance on defense technology exports." |
 | **Apify** | Scrapes X (Twitter), LinkedIn, and news portals. | 🟡 **Cloud (Public)** | [apify.com](https://apify.com) | *Set keywords: 'India France Defense'* |
 | **HeyGen** | Generates photo-realistic AI avatars from text briefs. | 🟡 **Cloud (Public)** | [heygen.com](https://heygen.com) | *Input overnight scanner script to create briefing video* |
@@ -224,4 +224,4 @@ To extract value from a raw, local text document, use these structured prompts:
 
 ---
 
-*Document prepared by Antigravity AI for the MEA Agentic AI Second Brain Programme.*
+*Document prepared by Antigravity AI for the Agentic AI Second Brain Programme.*

@@ -1,9 +1,9 @@
-# MEA AI Second Brain — Start Here
+# AI Second Brain — Start Here
 
 ## To launch the UI, run this one command in Terminal:
 
 ```bash
-cd ~/Downloads/"Claude Experiments"/Cola/"MEA Agentic"/"MEA-AI-Second-Brain-—-Offline-Meeting-Transcription-Demo" && source .venv/bin/activate && python3 mea_ui.py
+cd ~/Downloads/"Claude Experiments"/Cola/"Agentic"/"AI-Second-Brain-—-Offline-Meeting-Transcription-Demo" && source .venv/bin/activate && python3 brain_ui.py
 ```
 
 Browser opens automatically at `http://localhost:7860`
@@ -12,7 +12,7 @@ Browser opens automatically at `http://localhost:7860`
 
 ---
 
-Or double-click **`Launch MEA Brain.command`** in this folder (no Terminal needed).
+Or double-click **`Launch AI Brain.command`** in this folder (no Terminal needed).
 
 ---
 
@@ -20,16 +20,16 @@ Or double-click **`Launch MEA Brain.command`** in this folder (no Terminal neede
 
 | Item | Purpose |
 |------|---------|
-| `Launch MEA Brain.command` | Double-click to start — no terminal needed |
+| `Launch AI Brain.command` | Double-click to start — no terminal needed |
 | `FOR_PARTICIPANTS/` | Print and hand out to programme attendees |
 | `transcripts/` | All recordings and transcripts saved here |
 | `minutes/` | Generated meeting minutes saved here |
 | `knowledge_graph.db` | SQLite — all meetings, searchable |
 | `docs/` | Architecture notes and Raspberry Pi guide |
-| `mea_ui.py` | The web UI (don't move this) |
-| `mea_diarize.py` | Transcription engine (don't move) |
-| `mea_knowledge.py` | Knowledge graph engine (don't move) |
-| `mea_summarize.py` | Minutes generator (don't move) |
+| `brain_ui.py` | The web UI (don't move this) |
+| `brain_diarize.py` | Transcription engine (don't move) |
+| `brain_knowledge.py` | Knowledge graph engine (don't move) |
+| `brain_summarize.py` | Minutes generator (don't move) |
 
 ---
 

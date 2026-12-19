@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-mea_ui.py — MEA AI Second Brain · Local Web UI
+brain_ui.py — AI Second Brain · Local Web UI
 Opens in browser at http://localhost:7860 · Runs 100% offline.
 
 Usage:
     source .venv/bin/activate
-    python3 mea_ui.py
+    python3 brain_ui.py
 """
 
 import json
@@ -19,7 +19,7 @@ import urllib.request
 from pathlib import Path
 
 import gradio as gr
-import mea_knowledge
+import brain_knowledge
 
 WORKSPACE      = Path(__file__).parent
 TRANSCRIPT_DIR = WORKSPACE / "transcripts"
@@ -126,7 +126,7 @@ def start_recording(num_speakers: int, do_diarize: bool, whisper_model: str = "l
     yield "✅ Recording done. Transcribing…", gr.update(value="⏺  Start Recording", interactive=True), gr.update(interactive=False), gr.update(), ""
 
     # Transcribe
-    cmd = [PYTHON, str(WORKSPACE / "mea_diarize.py"), str(out_path), "--model", whisper_model]
+    cmd = [PYTHON, str(WORKSPACE / "brain_diarize.py"), str(out_path), "--model", whisper_model]
     if do_diarize:
         if not HF_TOKEN:
             yield (
@@ -160,7 +160,7 @@ def start_recording(num_speakers: int, do_diarize: bool, whisper_model: str = "l
     # Auto-ingest into knowledge graph (title = filename stem)
     title = Path(out_path).stem.replace("_", " ")
     threading.Thread(
-        target=mea_knowledge.ingest_if_new,
+        target=brain_knowledge.ingest_if_new,
         args=(transcript_path, title, "qwen3:4b"),
         daemon=True
     ).start()
@@ -193,7 +193,7 @@ def transcribe_upload(audio_file, num_speakers: int, do_diarize: bool, whisper_m
 
     yield f"🔄 Transcribing with {whisper_model}…", gr.update(), ""
 
-    cmd = [PYTHON, str(WORKSPACE / "mea_diarize.py"), str(audio_file), "--model", whisper_model]
+    cmd = [PYTHON, str(WORKSPACE / "brain_diarize.py"), str(audio_file), "--model", whisper_model]
     if do_diarize:
         if not HF_TOKEN:
             yield "⚠️  No HF_TOKEN. Uncheck speaker diarization.", gr.update(), ""
@@ -215,7 +215,7 @@ def transcribe_upload(audio_file, num_speakers: int, do_diarize: bool, whisper_m
     # Auto-ingest into knowledge graph
     title = Path(audio_file).stem.replace("_", " ")
     threading.Thread(
-        target=mea_knowledge.ingest_if_new,
+        target=brain_knowledge.ingest_if_new,
         args=(transcript_path, title, "qwen3:4b"),
         daemon=True
     ).start()
@@ -238,7 +238,7 @@ def generate_minutes(transcript_path: str, fmt: str, model: str):
 
     fmt_flag = "sop" if "SOP" in fmt else "minutes"
     stdout, stderr = _run([
-        PYTHON, str(WORKSPACE / "mea_summarize.py"),
+        PYTHON, str(WORKSPACE / "brain_summarize.py"),
         transcript_path, "--model", model, "--format", fmt_flag
     ], timeout=300)
 
@@ -257,7 +257,7 @@ def kg_ingest(transcript_path: str, title: str, model: str):
         return
     yield f"🔄 Extracting entities with {model}…"
     stdout, stderr = _run([
-        PYTHON, str(WORKSPACE / "mea_knowledge.py"), "ingest",
+        PYTHON, str(WORKSPACE / "brain_knowledge.py"), "ingest",
         transcript_path, "--title", title or "Untitled Meeting", "--model", model
     ], timeout=400)
     yield stdout.strip() or f"❌ {stderr[-400:]}"
@@ -269,14 +269,14 @@ def kg_query(question: str, model: str):
         return
     yield f"🔄 Searching with {model}…"
     stdout, stderr = _run([
-        PYTHON, str(WORKSPACE / "mea_knowledge.py"), "query",
+        PYTHON, str(WORKSPACE / "brain_knowledge.py"), "query",
         question, "--model", model
     ], timeout=120)
     yield stdout.strip() or f"❌ {stderr[-400:]}"
 
 
 def kg_list():
-    stdout, _ = _run([PYTHON, str(WORKSPACE / "mea_knowledge.py"), "list"])
+    stdout, _ = _run([PYTHON, str(WORKSPACE / "brain_knowledge.py"), "list"])
     return stdout.strip() or "No meetings yet."
 
 
@@ -285,9 +285,9 @@ def kg_list():
 def build_ui():
     models = ["qwen3:4b", "qwen3:8b", "gemma3:1b", "llama3.2:1b"]
 
-    with gr.Blocks(title="MEA AI Second Brain") as app:
+    with gr.Blocks(title="AI Second Brain") as app:
 
-        gr.Markdown("# MEA AI Second Brain\n**Fully offline · Nothing leaves this machine**")
+        gr.Markdown("# AI Second Brain\n**Fully offline · Nothing leaves this machine**")
 
         transcript_state = gr.State("")
 

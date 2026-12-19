@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-mea_diarize.py — Offline Transcription WITH Speaker Diarization
+brain_diarize.py — Offline Transcription WITH Speaker Diarization
 Uses WhisperX (faster-whisper + pyannote.audio) for "who said what" transcripts.
 All processing is on-device. No internet after model download.
 
@@ -11,13 +11,13 @@ FIRST-TIME SETUP (one-time only — 3 model licences to accept):
      (pyannote 4.0 internally uses this for PLDA scoring)
   4. Create a token at https://huggingface.co/settings/tokens (read-only)
   5. Set it: export HF_TOKEN="hf_xxxxxxxxxxxx"
-     Or pass: python3 mea_diarize.py meeting.wav --hf-token hf_xxxx
+     Or pass: python3 brain_diarize.py meeting.wav --hf-token hf_xxxx
 
 Usage:
-    python3 mea_diarize.py meeting.wav                   # diarize + transcribe
-    python3 mea_diarize.py meeting.wav --speakers 3      # hint: 3 speakers
-    python3 mea_diarize.py meeting.wav --no-diarize      # just transcription (no HF token needed)
-    python3 mea_diarize.py --mic 120                     # record 2 min then process
+    python3 brain_diarize.py meeting.wav                   # diarize + transcribe
+    python3 brain_diarize.py meeting.wav --speakers 3      # hint: 3 speakers
+    python3 brain_diarize.py meeting.wav --no-diarize      # just transcription (no HF token needed)
+    python3 brain_diarize.py --mic 120                     # record 2 min then process
 
 Models:
     Transcription: whisperx with small.en  (~490MB, accurate)
@@ -379,7 +379,7 @@ def main():
   5. export HF_TOKEN="hf_xxxx" in your shell (add to ~/.zshrc to persist)
 
   To run WITHOUT diarization (just transcription):
-    python3 mea_diarize.py meeting.wav --no-diarize
+    python3 brain_diarize.py meeting.wav --no-diarize
 """)
             sys.exit(1)
 

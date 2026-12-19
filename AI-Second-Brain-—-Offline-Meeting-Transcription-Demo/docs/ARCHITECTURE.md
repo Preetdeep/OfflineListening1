@@ -1,4 +1,4 @@
-# MEA AI Second Brain — Architecture & Pitch Document
+# AI Second Brain — Architecture & Pitch Document
 
 ## Status: Working Demo on MacBook Pro
 
@@ -11,7 +11,7 @@ A diplomatic officer walks into a meeting 📱 → starts recording → meeting 
 | Deliverable | Format | Time |
 |---|---|---|
 | Full transcript | Text + Markdown (with timestamps) | 30s-3min |
-| Diplomatic meeting minutes | Formal MEA-style structured doc | 30-60s |
+| Diplomatic meeting minutes | Formal ministry-style structured doc | 30-60s |
 | Internal action memo (SOP) | Crisp, one-page brief for file | 30-60s |
 | WhatsApp-ready summary | Clipboard → paste to chat | Instant |
 | Q&A on transcript | Ask questions, get answers from the transcript | 10-20s per question |
@@ -70,7 +70,7 @@ A diplomatic officer walks into a meeting 📱 → starts recording → meeting 
 
 ---
 
-## 3. Hardware Options for MEA Deployment
+## 3. Hardware Options for Deployment
 
 ### Option A: Existing Laptop (Current Demo)
 - **Cost**: ₹0 (uses officer's issued laptop)
@@ -160,16 +160,16 @@ A diplomatic officer walks into a meeting 📱 → starts recording → meeting 
 
 | Feature | Status | Demo Command |
 |---|---|---|
-| Record meeting | ✅ | `python3 mea_pipeline.py --mic 120` |
-| Transcribe audio file | ✅ | `python3 mea_transcribe.py meeting.wav` |
-| Transcribe WITH speaker labels | ✅ | `source .venv/bin/activate && python3 mea_diarize.py meeting.wav --hf-token hf_xxx` |
-| Transcribe without diarization | ✅ | `source .venv/bin/activate && python3 mea_diarize.py meeting.wav --no-diarize` |
-| Generate diplomatic minutes | ✅ | `python3 mea_summarize.py transcript.txt` |
-| Generate internal SOP | ✅ | `python3 mea_summarize.py transcript.txt --format sop` |
-| Full pipeline (audio → minutes) | ✅ | `python3 mea_pipeline.py meeting.wav --sop` |
-| Chat with transcript | ✅ | `python3 mea_chat.py transcript.txt` |
-| WhatsApp bridge | ✅ | `python3 mea_whatsapp.py --once` |
-| Watch folder auto-process | ✅ | `python3 mea_watch.py` |
+| Record meeting | ✅ | `python3 brain_pipeline.py --mic 120` |
+| Transcribe audio file | ✅ | `python3 brain_transcribe.py meeting.wav` |
+| Transcribe WITH speaker labels | ✅ | `source .venv/bin/activate && python3 brain_diarize.py meeting.wav --hf-token hf_xxx` |
+| Transcribe without diarization | ✅ | `source .venv/bin/activate && python3 brain_diarize.py meeting.wav --no-diarize` |
+| Generate diplomatic minutes | ✅ | `python3 brain_summarize.py transcript.txt` |
+| Generate internal SOP | ✅ | `python3 brain_summarize.py transcript.txt --format sop` |
+| Full pipeline (audio → minutes) | ✅ | `python3 brain_pipeline.py meeting.wav --sop` |
+| Chat with transcript | ✅ | `python3 brain_chat.py transcript.txt` |
+| WhatsApp bridge | ✅ | `python3 brain_whatsapp.py --once` |
+| Watch folder auto-process | ✅ | `python3 brain_watch.py` |
 
 ---
 
@@ -179,7 +179,7 @@ A diplomatic officer walks into a meeting 📱 → starts recording → meeting 
 |---|---|---|---|
 | **Knowledge Graph** — Link meetings across time, track commitments | 2 weeks | High | Pending |
 | **Morning Briefing** — Auto-generate daily brief from news + past meetings | 1 week | High | Pending |
-| **Speaker Diarization** — "Who said what" in multi-person meetings | — | Medium | ✅ Done (mea_diarize.py) |
+| **Speaker Diarization** — "Who said what" in multi-person meetings | — | Medium | ✅ Done (brain_diarize.py) |
 | **Cross-lingual** — Hindi/English mixed meetings, auto-translate | 3 weeks | High | Pending |
 | **WhatsApp-native interface** — Record → send audio note → get minutes back | 1 week | High | Pending |
 | **Cable-ready** — Classified network deployment, STQC/MeitY clearance | 4-6 weeks | Essential | Pending |
